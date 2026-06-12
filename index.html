@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pablo A. Sorsoli – Electricista Profesional</title>
+  
+  <!-- SEO Básico -->
+  <meta name="description" content="Servicio eléctrico profesional e independiente a cargo de Pablo A. Sorzoli. Instalaciones, reparaciones y tableros eléctricos en Crucecita y alrededores. Atención personalizada, prolija y segura." />
+  <meta name="author" content="Pablo A. Sorzoli" />
+
+  <!-- Preconexión de Fuentes de Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Fuetnes Modernas Elegidas: Outfit (para títulos limpios) e Inter (para lectura fluida) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN para que funcione de forma inmediata en cualquier servidor, GitHub Pages o localmente al hacer doble clic -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Configuración personalizada para el CDN de Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            title: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              // Azul oscuro sofisticado y profesional
+              blue: '#0F4C81', 
+              'blue-hover': '#0A355C',
+              // Verde para botones y llamadas de acción de WhatsApp
+              green: '#10B981',
+              'green-hover': '#059669',
+              dark: '#0F172A', // Slate 900 para textos principales
+              muted: '#475569' // Slate 600 para descripciones secundarias
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN para cargar íconos hermosos y modernos de forma nativa sin dependencias pesadas -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Vinculación a los archivos locales solicitados para que sea editable fácilmente -->
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-white text-brand-dark flex flex-col min-h-screen selection:bg-brand-blue/10 selection:text-brand-blue">
+
+  <!-- ==============================================
+       HEADER / BARRA DE NAVEGACIÓN
+       ============================================== -->
+  <header class="sticky-header fixed top-0 left-0 w-full z-50 bg-[#0A355C]/95 backdrop-blur-md transition-all duration-300 py-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        
+        <!-- Logotipo / Identidad Central -->
+        <a href="#inicio" class="flex items-center gap-2 group" id="nav-brand">
+          <div class="bg-white/10 text-white p-2 rounded-lg transition-transform group-hover:scale-105">
+            <!-- Ícono decorativo de rayo/electricidad -->
+            <i data-lucide="zap" class="w-6 h-6 stroke-[2.5]"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title font-bold text-lg leading-tight text-white tracking-tight">Pablo A. Sorsoli</span>
+            <span class="text-xs font-semibold text-sky-300 tracking-wider uppercase">Electricista</span>
+          </div>
+        </a>
+
+        <!-- Menú de Navegación de Escritorio -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#inicio" class="text-sm font-medium text-white/85 hover:text-white transition-colors">Inicio</a>
+          <a href="#servicios" class="text-sm font-medium text-white/85 hover:text-white transition-colors">Servicios</a>
+          <a href="#zona" class="text-sm font-medium text-white/85 hover:text-white transition-colors">Zona de Atención</a>
+          <a href="#faq" class="text-sm font-medium text-white/85 hover:text-white transition-colors">Preguntas Frecuentes</a>
+        </nav>
+
+        <!-- Botón de Acción Principal de Escritorio -->
+        <div class="hidden md:flex items-center gap-4">
+          <a href="https://wa.me/5491155979189?text=Hola%20Pablo%2C%20quiero%20solicitar%20un%20presupuesto%20desde%20tu%20sitio%20web." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-brand-blue hover:bg-brand-blue-hover transition-all duration-200 shadow-sm shadow-brand-blue/10">
+            Solicitar Presupuesto
+          </a>
+        </div>
+
+        <!-- Botón de Menú Móvil (Hamburguesa) -->
+        <div class="flex md:hidden">
+          <button id="menu-toggle-btn" type="button" class="text-white hover:text-sky-200 focus:outline-none p-2 rounded-lg hover:bg-white/10 transition-colors" aria-expanded="false" aria-label="Abrir menú de navegación">
+            <i data-lucide="menu" class="w-6 h-6 block"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-[#0A355C] border-b border-white/10 shadow-xl px-4 py-6 flex flex-col gap-4 transform transition-all duration-200 opacity-0 -translate-y-4">
+      <a href="#inicio" class="mobile-menu-link block py-2.5 px-4 text-base font-medium rounded-lg text-white/85 hover:text-white hover:bg-white/10 transition-all">Inicio</a>
+      <a href="#servicios" class="mobile-menu-link block py-2.5 px-4 text-base font-medium rounded-lg text-white/85 hover:text-white hover:bg-white/10 transition-all">Servicios</a>
+      <a href="#zona" class="mobile-menu-link block py-2.5 px-4 text-base font-medium rounded-lg text-white/85 hover:text-white hover:bg-white/10 transition-all">Zona de Atención</a>
+      <a href="#faq" class="mobile-menu-link block py-2.5 px-4 text-base font-medium rounded-lg text-white/85 hover:text-white hover:bg-white/10 transition-all">Preguntas Frecuentes</a>
+      
+      <hr class="border-white/10 my-2" />
+      
+      <div class="flex flex-col gap-3 px-4">
+        <a href="https://wa.me/5491155979189?text=Hola%20Pablo%2C%20quiero%20solicitar%20un%20presupuesto%20desde%20tu%20sitio%20web." target="_blank" rel="noopener noreferrer" class="mobile-menu-link inline-flex items-center justify-center w-full px-4 py-3 rounded-lg text-base font-medium text-white bg-brand-blue hover:bg-brand-blue-hover transition-colors text-center shadow-md">
+          Solicitar Presupuesto
+        </a>
+        <a href="https://wa.me/5491155979189?text=Hola%20Pablo%2C%20vi%20tu%20p%C3%A1gina%20web.%20Necesito%20realizar%20una%20consulta." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full px-4 py-3 rounded-lg text-base font-medium text-white bg-brand-green hover:bg-brand-green-hover transition-colors text-center shadow-md gap-2">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Espaciado para compensar el header fixed -->
+  <div class="h-[73px]"></div>
+
+  <main class="flex-grow">
+
+    <!-- ==============================================
+         HERO PRINCIPAL
+         ============================================== -->
+    <section id="inicio" class="relative overflow-hidden bg-white py-16 lg:py-24 border-b border-slate-100">
+      
+      <!-- Fondo decorativo sutil, sin recargar el diseño -->
+      <div class="absolute inset-0 pointer-events-none opacity-40">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-sky-50 rounded-full filter blur-3xl"></div>
+        <div class="absolute top-[40%] -right-32 w-96 h-96 bg-emerald-50 rounded-full filter blur-3xl"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Textos principales del Hero -->
+          <div class="lg:col-span-7 flex flex-col justify-center text-center lg:text-left">
+            
+            <div class="inline-flex self-center lg:self-start items-center gap-2 bg-slate-100 hover:bg-slate-200 transition-colors px-3 py-1.5 rounded-full text-slate-800 text-xs font-semibold uppercase tracking-wider mb-6">
+              <span class="flex h-2 w-2 relative">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-green opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-green"></span>
+              </span>
+              Electricista Matriculado Disponible
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-title font-extrabold text-slate-900 tracking-tight leading-none mb-6">
+              Electricista <br class="hidden sm:inline" />
+              <span class="text-brand-blue">Pablo A. Sorsoli</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-brand-muted leading-relaxed font-normal mb-8 max-w-2xl mx-auto lg:mx-0">
+              Atención personalizada para hogares y comercios. Soluciones eléctricas seguras, prolijas y adaptadas a cada necesidad.
+            </p>
+
+            <!-- Acciones Principales -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+              <!-- Botón Primario: azul oscuro -->
+              <a href="https://wa.me/5491155979189?text=Hola%20Pablo%2C%20quiero%20solicitar%20un%20presupuesto%20desde%20tu%20sitio%20web." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-xl text-white bg-brand-blue hover:bg-brand-blue-hover transition-all duration-200 transform hover:-translate-y-0.5 shadow-lg shadow-brand-blue/15 hover:shadow-brand-blue/20">
+                Solicitar presupuesto
+              </a>
+              <!-- Botón Secundario: verde de WhatsApp -->
+              <a href="https://wa.me/5491155979189?text=Hola%20Pablo%2C%20necesito%20realizarte%20una%20consulta%20por%20un%20trabajo%20el%C3%A9ctrico." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-xl text-white bg-brand-green hover:bg-brand-green-hover transition-all duration-200 transform hover:-translate-y-0.5 shadow-lg shadow-brand-green/15 hover:shadow-brand-green/20 gap-2">
+                <i data-lucide="message-circle" class="w-5 h-5 shrink-0"></i>
+                Consultar por WhatsApp
+              </a>
+            </div>
+
+            <!-- Atributos Rápidos de Confianza -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-100 max-w-xl mx-auto lg:mx-0">
+              <div class="flex items-center gap-2.5 justify-center lg:justify-start">
+                <div class="bg-slate-100 p-1.5 rounded-md text-brand-blue">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <span class="text-sm font-medium text-slate-700">Garantía Escrita</span>
+              </div>
+              <div class="flex items-center gap-2.5 justify-center lg:justify-start">
+                <div class="bg-slate-100 p-1.5 rounded-md text-brand-blue">
+                  <i data-lucide="thumbs-up" class="w-5 h-5"></i>
+                </div>
+                <span class="text-sm font-medium text-slate-700">Trabajo Prolijo</span>
+              </div>
+              <div class="flex items-center gap-2.5 justify-center lg:justify-start">
+                <div class="bg-slate-100 p-1.5 rounded-md text-brand-blue">
+                  <i data-lucide="user-check" class="w-5 h-5"></i>
+                </div>
+                <span class="text-sm font-medium text-slate-700">Trato 100% Directo</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Imagen destacada e individual (El electricista e instalaciones terminadas) -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative mx-auto max-w-md lg:max-w-none animate-float">
+              
+              <!-- Marco decorativo sutil de fondo -->
+              <div class="absolute -inset-1.5 bg-gradient-to-r from-brand-blue to-teal-500 rounded-2xl opacity-10 blur-[10px] group-hover:opacity-20 transition duration-1000"></div>
+              
+              <div class="relative bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-xl p-3">
+                <!-- Imagen de un electricista profesional trabajando solo sobre un tablero de forma ordenada e individual -->
+                <img src="images/3.png" 
+                     alt="Pablo Sorzoli realizando la conexión del disyuntor en un tablero eléctrico con total prolijidad" 
+                     referrerpolicy="no-referrer"
+                     class="w-full h-auto object-cover rounded-xl aspect-[4/3] sm:aspect-square lg:aspect-[4/3]" />
+                
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================
+         SECCIÓN: SERVICIOS
+         ============================================== -->
+    <section id="servicios" class="py-20 bg-slate-50/50 border-b border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Encabezado de la sección -->
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-blue bg-brand-blue/5 px-3 py-1.5 rounded-full inline-block mb-3">Servicios Ofrecidos</span>
+          <h2 class="text-3xl sm:text-4xl font-title font-bold text-slate-900 tracking-tight mb-4">
+            ¿En qué puedo ayudarte hoy?
+          </h2>
+          <p class="text-brand-muted text-base sm:text-lg leading-relaxed font-normal">
+            Realizo todo tipo de tareas eléctricas en viviendas y locales comerciales. Mi trabajo está enfocado en garantizar un resultado técnico óptimo, seguro, sumamente prolijo y duradero.
+          </p>
+        </div>
+
+        <!-- Grid de Servicios (Exactamente los 11 especificados) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Servicio 1: Instalaciones eléctricas nuevas y recableado -->
+          <div class="service-card bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="route" class="w-6 h-6 stroke-[2]"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-950 mb-2">Instalaciones eléctricas nuevas y recableado</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Diseño y ejecuto sistemas eléctricos completos desde cero. Reemplazo cables envejecidos por nuevos conductores normalizados para que tu propiedad resista la demanda de equipos modernos.
+              </p>
+            </div>
+          </div>
+
+          <!-- Servicio 2: Reparaciones eléctricas en general -->
+          <div class="service-card bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="wrench" class="w-6 h-6 stroke-[2]"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-950 mb-2">Reparaciones eléctricas en general</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Soluciono cualquier tipo de falla o inconveniente en el sistema eléctrico de tu hogar, oficina o local. Reparación de bornes, restablecimiento de circuitos caídos y reparaciones generales.
+              </p>
+            </div>
+          </div>
+
+          <!-- Servicio 3: Solución integral de averías eléctricas -->
+          <div class="service-card bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="search" class="w-6 h-6 stroke-[2]"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-950 mb-2">Solución integral de averías eléctricas</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                ¿Salto de golpe la térmica o el disyuntor? Detecto fugas ocultas, cortocircuitos y sobrecargas mediante equipamiento de medición idóneo e identifico la raíz del problema de forma inmediata.
+              </p>
+            </div>
+          </div>
+
+          <!-- Servicio 4: Reemplazo de enchufes, teclas y cableado deteriorado -->
+          <div class="service-card bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="toggle-right" class="w-6 h-6 stroke-[2]"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-950 mb-2">Reemplazo de enchufes, teclas y cableado deteriorado</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Cambio de tomacorrientes dañados, teclas flojas o interruptores carbonizados. Elimino cables de sección inadecuada o resecos por el paso de los años para erradicar peligros latentes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Servicio 5: Colocación de térmicas y disyuntores -->
+          <div class="service-card bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="shield-alert" class="w-6 h-6 stroke-[2]"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-950 mb-2">Colocación de térmicas y disyuntores</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Protejo la vida de tu familia y la integridad de tus artefactos. Instalo térmicas dimensionadas para tus cables y disyuntores diferenciales altamente sensibles de marcas de absoluta confianza.
+              </p>
+            </div>
+          </div>
+
+          <!-- Servicio 6: Colocación de ventiladores de techo -->
+          <div class="service-card bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="fan" class="w-6 h-6 stroke-[2]"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-950 mb-2">Colocación de ventiladores de techo</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Instalación, montaje seguro y cableado completo de ventiladores de techo comunes y con luminaria. Ajusto el anclaje físico para evitar vibraciones molestas, ruidos y riesgos de desprendimiento.
+              </p>
+            </div>
+          </div>
+
+          <!-- Servicio 7: Instalación eléctrica para equipos de aire acondicionado -->
+          <div class="service-card bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="snowflake" class="w-6 h-6 stroke-[2]"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-950 mb-2">Instalación eléctrica para aire acondicionado</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Realizo líneas directas e independientes desde el tablero principal con su propia protección térmica. Evitá recalentamientos en el circuito general de tu hogar al conectar aires de alta potencia.
+              </p>
+            </div>
+          </div>
+
+          <!-- Servicio 8: Armado y renovación de tableros eléctricos -->
+          <div class="service-card bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="grid" class="w-6 h-6 stroke-[2]"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-950 mb-2">Armado y renovación de tableros eléctricos</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Centro neurálgico de tu instalación. Reorganizo tableros desprolijos o antiguos de fusibles metálicos, convirtiéndolos en tableros modernos (con riel DIN), con térmicas sectorizadas y prolijamente rotulados.
+              </p>
+            </div>
+          </div>
+
+          <!-- Servicio 9: Normalización de instalaciones eléctricas -->
+          <div class="service-card bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="file-check" class="w-6 h-6 stroke-[2]"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-950 mb-2">Normalización de instalaciones eléctricas</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Adapto tu instalación eléctrica a los estándares fijados por la Asociación Electrotécnica Argentina (AEA) e IRAM. Ideal si necesitás solicitar un nuevo medidor, reestructurar seguros u optimizar la seguridad general.
+              </p>
+            </div>
+          </div>
+
+          <!-- Servicio 10: Cálculo y dimensionamiento eléctrico -->
+          <div class="service-card bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="calculator" class="w-6 h-6 stroke-[2]"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-950 mb-2">Cálculo y dimensionamiento eléctrico</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Evalúo la potencia simultánea máxima de tu inmueble. Calculo de forma matemática la sección requerida para las tuberías, los cables y las protecciones correspondientes para prevenir cualquier recalentamiento térmico.
+              </p>
+            </div>
+          </div>
+
+          <!-- Servicio 11: Trabajos eléctricos para hogares y comercios -->
+          <div class="service-card bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col gap-4 md:col-span-2 lg:col-span-1">
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="store" class="w-6 h-6 stroke-[2]"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-950 mb-2">Trabajos eléctricos para hogares y comercios</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Servicios integrales para viviendas particulares y comercios de cercanía. Ajusto el ritmo de trabajo para no interrumpir tu comercio o tu vida íntima, garantizando pulcritud y absoluto orden en cada intervención.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Mensaje sutil de que no hay sorpresas -->
+        <div class="mt-12 text-center text-sm font-medium text-brand-muted">
+          ¿No encontrás exactamente lo que necesitás? 
+          <a href="https://wa.me/5491155979189?text=Hola%20Pablo%2C%2520estaba%2520viendo%2520tu%2520lista%2520de%2520servicios%2520en%2520la%2520web%2520y%2520quer%C3%ADa%2520hacerte%2520una%2520consulta." target="_blank" rel="noopener noreferrer" class="text-brand-blue font-semibold hover:underline decoration-2 underline-offset-4 ml-1">Escribime una consulta directa</a> 
+          y lo conversamos detalladamente.
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- ==============================================
+         SECCIÓN: ZONA DE TRABAJO (ATENCIÓN)
+         ============================================== -->
+    <section id="zona" class="py-20 bg-slate-50/50 border-b border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto">
+          
+          <div class="bg-white border border-slate-100 rounded-3xl p-8 sm:p-10 shadow-md text-center flex flex-col gap-6">
+            
+            <div class="flex justify-center">
+              <div class="w-12 h-12 rounded-full bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-6 h-6 stroke-[2]"></i>
+              </div>
+            </div>
+            
+            <h2 class="text-3xl font-title font-bold text-slate-900 tracking-tight">Zona de atención</h2>
+            
+            <p class="text-brand-dark text-base sm:text-lg leading-relaxed font-normal text-slate-700">
+              Brindo atención en Crucecita y alrededores, incluyendo las siguientes localidades:
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto w-full text-left text-sm sm:text-base text-slate-800 font-medium my-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-brand-blue text-lg font-extrabold">•</span>
+                <span>Crucecita</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="text-brand-blue text-lg font-extrabold">•</span>
+                <span>Avellaneda Centro</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="text-brand-blue text-lg font-extrabold">•</span>
+                <span>Wilde</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="text-brand-blue text-lg font-extrabold">•</span>
+                <span>Sarandí</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="text-brand-blue text-lg font-extrabold">•</span>
+                <span>Gerli</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="text-brand-blue text-lg font-extrabold">•</span>
+                <span>Piñeyro</span>
+              </div>
+            </div>
+
+            <div class="p-4.5 bg-sky-50 rounded-2xl border border-sky-100/55 flex flex-col sm:flex-row items-center gap-3.5 text-center sm:text-left mt-2">
+              <i data-lucide="info" class="w-5 h-5 text-brand-blue shrink-0"></i>
+              <p class="text-xs sm:text-sm text-brand-dark/95 leading-relaxed font-medium">
+                ¿Te encontrás en una localidad cercana? Consultame por WhatsApp para verificar disponibilidad y coordinar una visita.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================
+         SECCIÓN: PREGUNTAS FRECUENTES (Interactive Accordion)
+         ============================================== -->
+    <section id="faq" class="py-20 bg-white border-b border-slate-100">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Encabezado -->
+        <div class="text-center mb-16">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-blue bg-brand-blue/5 px-3 py-1.5 rounded-full inline-block mb-3">Respuestas Claras</span>
+          <h2 class="text-3xl sm:text-4xl font-title font-bold text-slate-900 tracking-tight mb-4">Preguntas Frecuentes</h2>
+          <p class="text-brand-muted text-base leading-relaxed max-w-2xl mx-auto">
+            Resolvé tus dudas iniciales antes de contactarme. Considero indispensable brindar total transparencia desde el primer momento.
+          </p>
+        </div>
+
+        <!-- Grupo de acordeón -->
+        <div class="space-y-4">
+
+          <!-- FAQ 1 -->
+          <div class="faq-item bg-slate-50 border border-slate-200/60 rounded-xl overflow-hidden">
+            <button class="faq-header flex justify-between items-center w-full px-6 py-5 text-left focus:outline-none transition-colors" type="button" aria-haspopup="true">
+              <span class="font-bold text-slate-900 text-base sm:text-lg">¿Los presupuestos tienen costo?</span>
+              <span class="faq-icon text-slate-400 shrink-0 ml-4">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
+            </button>
+            <div class="faq-content">
+              <div class="px-6 pb-5 text-brand-muted text-sm sm:text-base leading-relaxed border-t border-slate-200/30 pt-3">
+                No, realizo <strong>presupuestos de visita sin costo en Crucecita</strong>. Me podés indicar qué es lo que precisás detalladamente o enviarme fotos o videos descriptivos de los elementos de tu tablero por WhatsApp para que te brinde una estimación inicial o coordinemos una visita gratuita en un día y horario cómodo para vos.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-slate-50 border border-slate-200/60 rounded-xl overflow-hidden">
+            <button class="faq-header flex justify-between items-center w-full px-6 py-5 text-left focus:outline-none transition-colors" type="button" aria-haspopup="true">
+              <span class="font-bold text-slate-900 text-base sm:text-lg">¿Con qué materiales trabajás?</span>
+              <span class="faq-icon text-slate-400 shrink-0 ml-4">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
+            </button>
+            <div class="faq-content">
+              <div class="px-6 pb-5 text-brand-muted text-sm sm:text-base leading-relaxed border-t border-slate-200/30 pt-3">
+                Trabajo única y exclusivamente con <strong>materiales eléctricos homologados</strong> que lleven el sello de certificación de normas IRAM y que cumplan las exigencias de la AEA (Asociación Electrotécnica Argentina). Esto incluye llaves térmicas de marcas de primerísimo nivel (como Sica, Schneider, Baw o Jeluz) y cables con recubrimiento ignífugo antillama de marcas certificadas.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-slate-50 border border-slate-200/60 rounded-xl overflow-hidden">
+            <button class="faq-header flex justify-between items-center w-full px-6 py-5 text-left focus:outline-none transition-colors" type="button" aria-haspopup="true">
+              <span class="font-bold text-slate-900 text-base sm:text-lg">¿Cuáles son los tiempos estimados de cada trabajo?</span>
+              <span class="faq-icon text-slate-400 shrink-0 ml-4">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
+            </button>
+            <div class="faq-content">
+              <div class="px-6 pb-5 text-brand-muted text-sm sm:text-base leading-relaxed border-t border-slate-200/30 pt-3">
+                Para reparaciones leves o tareas específicas (como colocación de un ventilador de techo, cambio de algún automático de tanque, o renovación de una hilera de enchufes y teclas rotas), se programan y se terminan en el transcurso del mismo día, generalmente en pocas horas. En caso de recableados integrales de toda una casa u armado de tableros eléctricos complejos, te daré un tiempo de inicio y finalización planificado de antemano para que manejes tu agenda cotidianamente.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item bg-slate-50 border border-slate-200/60 rounded-xl overflow-hidden">
+            <button class="faq-header flex justify-between items-center w-full px-6 py-5 text-left focus:outline-none transition-colors" type="button" aria-haspopup="true">
+              <span class="font-bold text-slate-900 text-base sm:text-lg">¿Atendés urgencias eléctricas?</span>
+              <span class="faq-icon text-slate-400 shrink-0 ml-4">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
+            </button>
+            <div class="faq-content">
+              <div class="px-6 pb-5 text-brand-muted text-sm sm:text-base leading-relaxed border-t border-slate-200/30 pt-3">
+                Atiendo cortes eléctricos repentinos o cortocircuitos severos (cuando salta el disyuntor y te quedás sin luz general) con prioridad alta. Si esto sucede, podés dejarme un mansaje urgente por WhatsApp especificando tu dirección de Crucecita y trataré de responderte y asistir en el menor tiempo viable si mi agenda técnica lo permite.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item bg-slate-50 border border-slate-200/60 rounded-xl overflow-hidden">
+            <button class="faq-header flex justify-between items-center w-full px-6 py-5 text-left focus:outline-none transition-colors" type="button" aria-haspopup="true">
+              <span class="font-bold text-slate-900 text-base sm:text-lg font-title">¿Ofrecés garantía?</span>
+              <span class="faq-icon text-slate-400 shrink-0 ml-4">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
+            </button>
+            <div class="faq-content">
+              <div class="px-6 pb-5 text-brand-muted text-sm sm:text-base leading-relaxed border-t border-slate-200/30 pt-3">
+                Totalmente. Al ser un un electricista profesional e independiente que busca consolidar relaciones de confianza en el barrio con recomendación boca en boca, mi principal carta es la tranquilidad del cliente. Cada trabajo de reparación e instalación que realizo cuenta con mi total respaldo de garantía escrita de satisfacción. Si tenés algún inconveniente adyacente, regreso a verificarlo inmediatamente.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==============================================
+         SECCIÓN: CONTACTO & FORMULARIO DE PRESUPUESTOS (Nativo y con envío directo a WhatsApp)
+         ============================================== -->
+    <section id="contacto" class="py-20 bg-slate-50/50 border-b border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto">
+          
+          <!-- Textos laterales de llamada de contacto -->
+          <div class="lg:col-span-5 flex flex-col justify-center gap-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-blue bg-brand-blue/5 px-3 py-1.5 rounded-full inline-block self-center lg:self-start">Contacto directo</span>
+            
+            <h2 class="text-3xl font-title font-bold text-slate-900 tracking-tight leading-tight text-center lg:text-left">
+              ¿Listo para ordenar tu instalación eléctrica?
+            </h2>
+
+            <p class="text-brand-muted text-sm sm:text-base text-center lg:text-left leading-relaxed">
+              Completá este breve formulario y me comunicaré con vos por llamada o mensaje ofreciendo una estimación sin cargo para tu trabajo. No tratás con secretarias ni sistemas automáticos; me llega directamente a mí.
+            </p>
+
+            <div class="space-y-4 text-sm mt-4 text-slate-800">
+              <div class="flex items-center gap-3.5 justify-center lg:justify-start">
+                <a href="https://wa.me/5491155979189" target="_blank" rel="noopener noreferrer" class="bg-emerald-50 text-brand-green p-2.5 rounded-xl border border-emerald-100 hover:bg-emerald-100 transition-colors">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </a>
+                <div>
+                  <span class="block text-[10px] uppercase font-bold text-brand-muted leading-tight">WhatsApp / Teléfono</span>
+                  <a href="https://wa.me/5491155979189" target="_blank" rel="noopener noreferrer" class="font-bold text-slate-950 hover:text-brand-blue transition-colors">
+                    WhatsApp: +54 9 11 5597-9189
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3.5 justify-center lg:justify-start">
+                <div class="bg-blue-50 text-brand-blue p-2.5 rounded-xl border border-blue-100">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase font-bold text-brand-muted leading-tight">Zona de cobertura</span>
+                  <p class="font-bold text-slate-950">Crucecita, Avellaneda y alrededores</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3.5 justify-center lg:justify-start">
+                <div class="bg-slate-100 text-slate-600 p-2.5 rounded-xl border border-slate-200">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase font-bold text-brand-muted leading-tight">Horario de atención</span>
+                  <p class="font-bold text-slate-950">Lunes a sábados de 08:00 a 19:00 hs</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="pt-6 border-t border-slate-200/50 mt-4 text-center lg:text-left">
+              <p class="text-xs text-brand-muted italic leading-relaxed">
+                ¡También podés hacer clic en el botón flotante de WhatsApp a tu derecha para enviarme un mensaje instantáneo directo!
+              </p>
+            </div>
+          </div>
+
+          <!-- Formulario interactivo en caja blanca e impecable -->
+          <div class="lg:col-span-7">
+            <div class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 shadow-xl">
+              
+              <div class="flex items-center gap-3 mb-6 bg-slate-50 p-4.5 rounded-2xl border border-slate-100">
+                <div class="w-10 h-10 rounded-xl bg-sky-50 text-brand-blue flex items-center justify-center shrink-0">
+                  <i data-lucide="mail-search" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-950 text-base leading-tight">Formulario de Presupuesto</h3>
+                  <p class="text-xs text-brand-muted mt-0.5">Te respondo de forma individual a la brevedad</p>
+                </div>
+              </div>
+
+              <form id="presupuesto-form" class="space-y-5">
+                
+                <!-- Nombre -->
+                <div>
+                  <label for="form-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Nombre completo <span class="text-red-500">*</span>
+                  </label>
+                  <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                      <i data-lucide="user" class="w-4 h-4"></i>
+                    </span>
+                    <input type="text" id="form-name" required placeholder="Ej: Juan Pérez" class="block w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 focus:border-brand-blue focus:bg-white text-slate-900 rounded-xl text-sm transition-all focus:ring-2 focus:ring-brand-blue/10" />
+                  </div>
+                </div>
+
+                <!-- Localidad -->
+                <div>
+                  <label for="form-address" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Localidad / Barrio
+                  </label>
+                  <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                      <i data-lucide="map" class="w-4 h-4"></i>
+                    </span>
+                    <input type="text" id="form-address" placeholder="Ej: Crucecita" class="block w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 focus:border-brand-blue focus:bg-white text-slate-900 rounded-xl text-sm transition-all focus:ring-2 focus:ring-brand-blue/10" />
+                  </div>
+                </div>
+
+                <!-- Tipo de Servicio (Los exactos 11 que hace Pablo) -->
+                <div>
+                  <label for="form-service" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Servicio requerido que precisás <span class="text-red-500">*</span>
+                  </label>
+                  <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                      <i data-lucide="hammer" class="w-4 h-4"></i>
+                    </span>
+                    <select id="form-service" required class="block w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 focus:border-brand-blue focus:bg-white text-slate-900 rounded-xl text-sm appearance-none transition-all focus:ring-2 focus:ring-brand-blue/10">
+                      <option value="Instalaciones eléctricas nuevas y recableado" selected>Instalaciones eléctricas nuevas y recableado</option>
+                      <option value="Reparaciones eléctricas en general">Reparaciones eléctricas en general</option>
+                      <option value="Solución integral de averías eléctricas">Solución integral de averías eléctricas</option>
+                      <option value="Reemplazo de enchufes, teclas y cableado deteriorado">Reemplazo de enchufes, teclas y cableado deteriorado</option>
+                      <option value="Colocación de térmicas y disyuntores">Colocación de térmicas y disyuntores</option>
+                      <option value="Colocación de ventiladores de techo">Colocación de ventiladores de techo</option>
+                      <option value="Instalación eléctrica para equipos de aire acondicionado">Instalación eléctrica para equipos de aire acondicionado</option>
+                      <option value="Armado y renovación de tableros eléctricos">Armado y renovación de tableros eléctricos</option>
+                      <option value="Normalización de instalaciones eléctricas">Normalización de instalaciones eléctricas</option>
+                      <option value="Cálculo y dimensionamiento eléctrico">Cálculo y dimensionamiento eléctrico</option>
+                      <option value="Trabajos eléctricos para hogares y comercios">Trabajos eléctricos para hogares y comercios</option>
+                      <option value="Otro tipo de consulta específica">Otro tipo de consulta específica</option>
+                    </select>
+                    <!-- Ícono de flechita a la derecha para custom select -->
+                    <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 pointer-events-none">
+                      <i data-lucide="chevrons-up-down" class="w-4 h-4"></i>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Detalle -->
+                <div>
+                  <label for="form-message" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Detalle del trabajo o avería <span class="text-red-500">*</span>
+                  </label>
+                  <textarea id="form-message" rows="4" required placeholder="Ej: No tengo luz en la mitad del living y cuando conecto la estufa salta el disyuntor de la entrada..." class="block w-full px-4 py-3 bg-slate-50 border border-slate-200 focus:border-brand-blue focus:bg-white text-slate-900 rounded-xl text-sm transition-all focus:ring-2 focus:ring-brand-blue/10"></textarea>
+                </div>
+
+                <!-- Botón de Envío -->
+                <button type="submit" class="w-full flex items-center justify-center gap-2.5 px-6 py-4 border border-transparent text-base font-bold rounded-xl text-white bg-brand-green hover:bg-brand-green-hover transition-all duration-200 shadow-md shadow-brand-green/20">
+                  <i data-lucide="message-circle" class="w-5 h-5 shrink-0"></i>
+                  Enviar Consulta por WhatsApp
+                </button>
+
+                <p class="text-center text-[11px] text-brand-muted tracking-tight">
+                  Al enviar, se abrirá WhatsApp con el mensaje estructurado de forma automática.
+                </p>
+
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==============================================
+       PIE DE PÁGINA (Footer)
+       ============================================== -->
+  <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-10 pb-10 border-b border-slate-800">
+        
+        <!-- Descripción corta del profesional independiente -->
+        <div class="md:col-span-5 flex flex-col gap-3 text-center md:text-left">
+          <div class="flex items-center gap-2 justify-center md:justify-start">
+            <div class="bg-brand-blue/20 text-sky-400 p-1.5 rounded-lg">
+              <i data-lucide="zap" class="w-5 h-5 stroke-[2.5]"></i>
+            </div>
+            <span class="text-white font-title font-bold text-lg leading-tight">Pablo A. Sorzoli</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Electricista independiente brindando atención directa en Crucecita y alrededores. Priorizo la seguridad, responsabilidad y prolijidad en cada hogar o comercio que intervengo.
+          </p>
+        </div>
+
+        <!-- Enlaces Rápidos del Footer -->
+        <div class="md:col-span-3 flex flex-col gap-2.5 text-center md:text-left">
+          <h4 class="text-xs uppercase tracking-wider font-extrabold text-white mb-1">Navegación</h4>
+          <a href="#inicio" class="text-sm hover:text-white transition-colors">Inicio</a>
+          <a href="#servicios" class="text-sm hover:text-white transition-colors">Servicios</a>
+          <a href="#zona" class="text-sm hover:text-white transition-colors">Zona de Atención</a>
+          <a href="#faq" class="text-sm hover:text-white transition-colors">Preguntas Frecuentes</a>
+        </div>
+
+        <!-- Compromisos Rápidos -->
+        <div class="md:col-span-4 flex flex-col gap-2.5 text-center md:text-left text-sm text-slate-400">
+          <h4 class="text-xs uppercase tracking-wider font-extrabold text-white mb-1">Seguridad Eléctrica</h4>
+          <p class="text-xs">
+            Instalaciones ejecutadas conforme al reglamento de la AEA utilizando únicamente materiales certificados.
+          </p>
+          <div class="flex gap-2 justify-center md:justify-start mt-1">
+            <span class="bg-slate-800 text-sky-450 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider text-slate-300">AEA</span>
+            <span class="bg-slate-800 text-sky-450 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider text-slate-300">IRAM</span>
+            <span class="bg-slate-800 text-sky-450 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider text-slate-300">Matrícula</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright y detalles legales -->
+      <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p class="text-center sm:text-left">
+          &copy; <span id="current-year"></span> Pablo A. Sorsoli – Electricista. Todos los derechos reservados.
+        </p>
+        <div class="flex gap-4">
+          <span class="hover:text-slate-400">Atención Directa</span>
+          <span class="hover:text-slate-400">Crucecita, Avellaneda</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==============================================
+       BOTÓN FLOTANTE DE WHATSAPP CON EFECTO DE PULSO RÍTMICO
+       ============================================== -->
+  <a href="https://wa.me/5491155979189?text=Hola%20Pablo%2C%20necesito%20realizarte%20una%20consulta%20por%20un%20trabajo%20el%C3%A9ctrico." 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="whatsapp-pulse fixed bottom-6 right-6 w-14 h-14 bg-brand-green hover:bg-brand-green-hover text-white rounded-full shadow-2xl flex items-center justify-center z-40 transition-transform hover:scale-110 active:scale-95 duration-200"
+     aria-label="Contactar a Pablo de forma urgente vía WhatsApp">
+    <i data-lucide="message-circle" class="w-7 h-7 fill-white stroke-[2.5] text-brand-green shrink-0"></i>
+  </a>
+
+</body>
+</html>

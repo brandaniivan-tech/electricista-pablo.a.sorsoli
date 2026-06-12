@@ -1,0 +1,6 @@
+{
+  "name": "Pablo A. Sorzoli – Electricista",
+  "description": "Página web profesional de Pablo A. Sorzoli, electricista independiente. Servicios eléctricos seguros, prolijos y personalizados en Crucecita y alrededores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,165 @@
+/* 
+========================================================================
+PAUTA DE ESTILOS PERSONALIZADOS - PABLO A. SORZOLI (ELECTRICISTA)
+Este archivo contiene ajustes de diseño específicos, animaciones y 
+mejoras de accesibilidad que complementan las clases de Tailwind CSS.
+Aquí cualquier persona puede editar colores o animaciones de forma simple.
+========================================================================
+*/
+
+/* 1. CONFIGURACIÓN GLOBAL Y VARIABLES */
+:root {
+  --color-primary: #0f4c81;     /* Azul oscuro profesional */
+  --color-primary-hover: #0a355c;
+  --color-accent: #10b981;      /* Verde eléctrico (WhatsApp / llamadas a la acción) */
+  --color-accent-hover: #059669;
+  --color-bg-light: #f8fafc;    /* Soft off-white */
+  --color-text-dark: #0f172a;   /* Gris pizarra muy oscuro (Cerca de negro, ideal para lectura) */
+  --color-text-muted: #475569;  /* Gris medio para descripciones */
+  --font-family-title: 'Outfit', 'Inter', sans-serif;
+}
+
+/* 2. COMPORTAMIENTO BÁSICO */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--color-text-dark);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* 3. TIPOGRAFÍAS DE TITULARES */
+h1, h2, h3, h4 {
+  font-family: var(--font-family-title);
+  letter-spacing: -0.02em;
+}
+
+/* Enfoque accesible para elementos interactivos */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 4. ANIMACIONES PERSONALIZADAS */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Clases de utilidad para aplicaciones de efectos */
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.whatsapp-pulse {
+  animation: pulse-ring 2s infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 5. ESTILOS DE ACCORDEÓN AUTOMATIZADOS (PARA PREGUNTAS FRECUENTES) */
+.faq-header {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.faq-header:hover {
+  background-color: #f1f5f9;
+}
+
+.faq-icon {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+  opacity: 0;
+}
+
+.faq-item.active .faq-content {
+  opacity: 1;
+}
+
+/* 6. EFECTO DE HOVER EN CARDS DE SERVICIOS */
+.service-card {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px -8px rgba(15, 76, 129, 0.12);
+}
+
+/* 7. CUSTOM SCROLLBAR (PROLIJO Y MODERNO) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* 8. EFECTO STICKY HEADER MEJORADO */
+.sticky-header {
+  transition: padding 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sticky-header.scrolled {
+  background-color: rgba(10, 53, 92, 0.98);
+  backdrop-filter: blur(8px);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.2);
+}
